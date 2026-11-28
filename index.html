@@ -1,5 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+ File: index.html
+ Project: Escaping the Blood Moon: The Keeper's Curse
+ Course: WEB115
+
+Author: Kris Fulk
+
+Description:
+Built the HTML structure for the game: the scene, clickable items,
+    story box, forms, and stats panel
+Set up the IDs and classes used by the CSS and JavaScript
+Checked the HTML against the assignment requirements, the Mermaid
+    flowchart, and the game play document
+Created a spreadsheet that mapped out the scenes and items to visualize the game flow and item interactions
+
+Team Project:
+    Kris Fulk - HTML and visual assets
+    Maria Moncayo - CSS and narrative
+    Christie Cantrell - JavaScript and game integration
+
+-->
 
 <head>
     <meta charset="UTF-8">
@@ -49,43 +70,10 @@
                 </div>
             </div>
 
-            <!-- The items are hidden until the user clicks Start.
-            Each item will be its own PNG file placed on top of the background.
-            Javascript will then swap the item states when the user interacts with them. -->
             <div id="items" hidden>
-                <button type="button" id="spiderweb" class="item">
-                    <img id="spiderweb-img" src="images/items/spiderweb.png" alt="Spiderweb">
-                </button>
-                <button type="button" id="shackles" class="item">
-                    <img id="shackles-img" src="images/items/shackles.png" alt="Shackles">
-                </button>
-                <button type="button" id="books" class="item">
-                    <img id="books-img" src="images/items/books.png" alt="Books">
-                </button>
-                <button type="button" id="letters" class="item">
-                    <img id="letters-img" src="images/items/letters.png" alt="Old letters">
-                </button>
-                <button type="button" id="rat" class="item">
-                    <img id="rat-img" src="images/items/rat.png" alt="Rat">
-                </button>
-                <button type="button" id="skeleton" class="item">
-                    <img id="skeleton-img" src="images/items/skeleton.png" alt="Skeleton">
-                </button>
-                <button type="button" id="moonstone" class="item">
-                    <img id="moonstone-img" src="images/items/moonstone.png" alt="Moonstone">
-                </button>
-                <button type="button" id="crystal-ball" class="item">
-                    <img id="crystal-ball-img" src="images/items/crystal-ball.png" alt="Crystal ball">
-                </button>
-                <button type="button" id="rubble" class="item">
-                    <img id="rubble-img" src="images/items/rubble.png" alt="Pile of rubble">
-                </button>
                 <!-- The key stays hidden until the rubble is clicked -->
                 <button type="button" id="key" class="item" hidden>
                     <img id="key-img" src="images/items/key.png" alt="Iron key">
-                </button>
-                <button type="button" id="door" class="item">
-                    <img id="door-img" src="images/items/door.png" alt="Dungeon door">
                 </button>
             </div>
         </div>
@@ -95,14 +83,6 @@
             <p id="paragraph1"></p>
             <p id="paragraph2"></p>
             <p id="paragraph3"></p>
-
-            <!-- Ask the Crystal ball a question and it will provide a yes or no answer.
-             The user can ask up to 3 questions per game -->
-            <form id="question-form" hidden>
-                <label for="question-input">Ask the crystal ball a yes or no question:</label>
-                <input type="text" id="question-input" name="question" autocomplete="off" required>
-                <button type="submit" id="ask-button">Ask</button>
-            </form>
 
             <!-- Guess the name ROWAN challenge -->
             <form id="name-form" hidden>
@@ -134,7 +114,7 @@
             <h2>Journal</h2>
             <!-- Requirement P: Journal entries will be created by JavaScript. -->
             <div id="journal-list"></div>
-            
+
             <h3>Inventory</h3>
             <ul id="inventory">
                 <li id="has-key" hidden>Iron key</li>
