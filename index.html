@@ -54,9 +54,7 @@ Team Project:
 
             <!-- Opening scroll overlay: hidden until the player clicks the scroll. -->
             <div id="scroll-overlay" hidden>
-                <div id="scroll-content" role="dialog"
-                    aria-modal="true"
-                    aria-label="The Keeper's Warning">
+                <div id="scroll-content" role="dialog" aria-modal="true" aria-label="The Keeper's Warning">
 
                     <h2>The Keeper's Warning</h2>
 
@@ -70,8 +68,21 @@ Team Project:
                 </div>
             </div>
 
+            <!-- The item hotspots are hidden until the user clicks Start.
+                 CSS places a clickable button on each item on the background.
+                 aria-label gives each one a name for screen readers. -->
             <div id="items" hidden>
-                <!-- The key stays hidden until the rubble is clicked -->
+                <button type="button" id="spiderweb" class="item" aria-label="Spiderweb"></button>
+                <button type="button" id="shackles" class="item" aria-label="Shackles"></button>
+                <button type="button" id="books" class="item" aria-label="Books"></button>
+                <button type="button" id="letters" class="item" aria-label="Old letters"></button>
+                <button type="button" id="rat" class="item" aria-label="Rat"></button>
+                <button type="button" id="skeleton" class="item" aria-label="Skeleton"></button>
+                <button type="button" id="moonstone" class="item" aria-label="Moonstone"></button>
+                <button type="button" id="crystal-ball" class="item" aria-label="Crystal ball"></button>
+                <button type="button" id="rubble" class="item" aria-label="Pile of rubble"></button>
+                <button type="button" id="door" class="item" aria-label="Dungeon door"></button>
+                <!-- The key is hidden until the rubble is clicked. -->
                 <button type="button" id="key" class="item" hidden>
                     <img id="key-img" src="images/items/key.png" alt="Iron key">
                 </button>
