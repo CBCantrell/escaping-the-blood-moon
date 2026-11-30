@@ -114,7 +114,30 @@ main {
     pointer-events: none;
 }
 
-/* Interactive Dungeon Objects */
+/* Requirement V: Tooltip is hidden until the player hovers. */
+#tooltip {
+    position: absolute;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+    max-width: 240px;
+    padding: 8px 12px;
+    background: rgba(9, 13, 24, 0.95);
+    color: #e8dcc1;
+    border: 1px solid #c9a45c;
+    border-radius: 5px;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Keep the tooltip image appropriately sized. */
+#tooltip img {
+    display: block;
+    width: 32px;
+    height: auto;
+    flex-shrink: 0;
+}
 
 /* Interactive Dungeon Objects */
 
