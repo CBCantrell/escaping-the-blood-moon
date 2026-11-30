@@ -150,9 +150,10 @@ function showOpeningScroll() {
         "and find a way through the locked door.";
 
     scrollInstructions.textContent =
-        "You have five minutes once you begin. Click objects to examine them, " +
-        "collect items, and consult the crystal ball for up to three hints. " +
-        "Press Escape to close this scroll without starting the game.";
+        "Once you begin, you have only five minutes before the Blood Moon reaches its peak and the curse takes hold. " +
+        "Click on objects throughout the dungeon to uncover clues, collect items, and unravel the castle's secrets. " +
+        "Should you find yourself lost, the crystal ball may offer up to three hints. " +
+        "Press Escape to close this scroll without beginning your journey.";
 
     // Requirement L: Reveal the scroll over the dungeon.
     scrollOverlay.hidden = false;
@@ -440,17 +441,50 @@ function endGame(ending) {
     // Requirement M: Select the ending based on the player's choices.
     if (ending === "curse") {
         paragraph1.textContent = "Ending 3: The Keeper's Curse";
-        paragraph2.textContent = "";
-        paragraph3.textContent = "";
-    } else if (ending === "mystery") {
-        paragraph1.textContent = "Ending 2: Mystery Remains";
-        paragraph2.textContent = "You escape the dungeon, but its secrets remain hidden.";
-        paragraph3.textContent = "";
-    } else if (ending === "truth") {
-        paragraph1.textContent = "Ending 1: Truth Revealed";
+
         paragraph2.textContent =
-            "You have uncovered the Keeper's true identity.";
-        paragraph3.textContent = "";
+            "The Blood Moon has reached its peak, and the curse takes hold. " +
+            "Your chance of escape has vanished. An unfamiliar force binds " +
+            "your soul to the castle, claiming you as it has claimed others before you. " +
+            "Pain twists your bones and sinew. Your skin crawls over with thick fur, " +
+            "and black claws replace your hands and feet. " +
+            "Your memories of the life you once knew begin to fade as your humanity slips away.";
+
+        paragraph3.textContent =
+            "A rising wind shifts your attention outside, and the red moon calls you forth. " +
+            "No longer Lancelot, you have become the castle's next Keeper, " +
+            "condemned to wander its halls in search of the one thing " +
+            "that might restore your humanity: the Moonstone...";
+    } else if (ending === "mystery") {
+        paragraph1.textContent =
+            "Ending 2: The Mystery Remains";
+
+        paragraph2.textContent =
+            "The dungeon door opens, and you escape the castle before the " +
+            "Blood Moon reaches its peak. The cold night air greets you " +
+            "as you realize you have escaped the curse.";
+
+        paragraph3.textContent =
+            "Though you have escaped with your life, the castle's secrets " +
+            "remain buried. The Keeper continues his centuries-long search, " +
+            "and the mystery of the Moonstone remains unsolved. " +
+            "You escaped the castle, but its story is far from over.";
+    } else if (ending === "truth") {
+        paragraph1.textContent = "Ending 1: The Truth Revealed";
+
+        paragraph2.textContent =
+            "As you speak the name Rowan, the Moonstone begins to glow, " +
+            "revealing the truth. Sir Rowan never escaped the castle. " +
+            "The Blood Moon transformed him into a werewolf, binding his " +
+            "soul to its walls and turning him into the Keeper. " +
+            "For centuries, Rowan searched for the Moonstone, desperate " +
+            "to reclaim his humanity. The Professor concealed it to " +
+            "protect others from the dangers of the curse.";
+
+        paragraph3.textContent =
+            "Unlike Rowan, you uncovered the truth in time. " +
+            "Protected by the Moonstone, you escaped the castle before " +
+            "the Blood Moon reached its peak, leaving its centuries-old secrets behind.";
     }
 
     // Requirement Q: Play the door sound for successful escapes only.
@@ -520,7 +554,7 @@ function searchRubble() {
         console.warn("Rubble interaction sound could not play:", error);
     });
 
-    paragraph1.textContent = "You discover an iron key beneath the rubble.";
+    paragraph1.textContent = "You discover a key beneath the rubble.";
     keyButton.hidden = false;
 }
 
@@ -571,15 +605,25 @@ class StoryClue {
 
 // Instances representing meaningful clues in the dungeon.
 const rowanBook = new StoryClue(
-    "You examine an old book containing the history of Sir Rowan.",
+    "Centuries ago, Sir Rowan, a traveling knight, entered the castle " +
+    "seeking refuge. Mysteriously, the knight never returned, " +
+    "and no account of his fate was ever recorded. " +
+    "Ancient records speak of a curse awakened by the Blood Moon. " +
+    "Those who remain within the castle when the moon reaches its peak " +
+    "are bound to its walls, their humanity stripped away.",
     "books",
-    "Sir Rowan's name may help decipher the Moonstone inscription: AWRNO."
+    "Sir Rowan disappeared centuries ago after seeking refuge within the castle. " +
+    "The Blood Moon binds its victims to the castle when it reaches its peak."
 );
 
 const castleLetters = new StoryClue(
-    "You discover old letters describing the castle's troubled past.",
+    "I fear the Keeper's desperation has grown beyond reason. " +
+    "He believes the Moonstone can restore what he has lost, " +
+    "but I cannot risk the lives of others. " +
+    "The artifact must remain hidden, and the castle must be sealed.",
     "letters",
-    "The letters suggest the castle was sealed to conceal a dangerous secret."
+    "The Professor concealed the Moonstone to prevent the Keeper " +
+    "from obtaining it and endangering others."
 );
 
 // Requirement E: Class for tracking the player's game statistics.
@@ -641,7 +685,7 @@ function collectKey() {
         console.warn("Key discovery sound could not play:", error);
     });
 
-    paragraph1.textContent = "Iron key added to inventory.";
+    paragraph1.textContent = "Key added to inventory.";
 }
 
 // Requirement I: Respond to player interactions.
@@ -681,7 +725,7 @@ function collectMoonstone() {
 
     // Requirement O: The Moonstone is one of the four Secrets Revealed.
     recordDiscovery("moonstone");
-    addJournalEntry("Moonstone inscription: AWRNO.");
+    addJournalEntry("The Moonstone bears a mysterious inscription: AWRNO.");
 
     moonstone.addToInventory();
 
@@ -695,7 +739,9 @@ function collectMoonstone() {
 
     // Requirement J: Reveal the scrambled inscription.
     paragraph1.textContent =
-        "You discover the Moonstone. Five letters are inscribed upon it: AWRNO.";
+        "A strange energy radiates from the Moonstone. " +
+        "Upon examining it more closely, you discover five letters " +
+        "etched into its surface: AWRNO.";
 }
 
 // Requirement I: Listen for the Moonstone click.
@@ -816,13 +862,15 @@ lettersButton.addEventListener("click", () => {
 
 shacklesButton.addEventListener("click", () => {
     examineObject(
-        "Rusty shackles hang from the dungeon wall."
+        "The shackles are worn and twisted, bearing deep scratches along their surface. " +
+        "Whatever was once restrained here possessed a strength far greater than that of an ordinary man."
     );
 });
 
 skeletonButton.addEventListener("click", () => {
     examineObject(
-        "A skeleton rests against the cold dungeon wall."
+        "The remains of an unfortunate soul lie against the dungeon wall. " +
+        "It appears you are not the first traveler to find yourself trapped within these walls."
     );
 });
 
@@ -918,7 +966,7 @@ function examineDoor() {
     }
 
     // The player has the key and can choose to escape.
-    paragraph1.textContent = "Your iron key fits the dungeon door.";
+    paragraph1.textContent = "Your key fits the dungeon door.";
     paragraph2.textContent = "You can escape now or continue exploring.";
     paragraph3.textContent = "";
 
