@@ -72,7 +72,7 @@ main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    max-width: 1300px;
+    max-width: 1050px;
     margin: 0 auto;
     padding: 25px 20px;
 }
@@ -396,6 +396,11 @@ main {
 #scroll-start-button:focus-visible {
     outline: 2px solid #781d2c;
     outline-offset: 3px;
+}
+
+/* Hide the empty story panel until gameplay begins. */
+main:not(:has(#stats:not([hidden]))) #story-box:has(#paragraph1:empty) {
+    display: none;
 }
 
 /* Story and Dialogue Box */
