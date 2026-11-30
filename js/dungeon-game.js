@@ -1165,3 +1165,83 @@ restartButton.addEventListener("click", restartGame);
 
 // Ensure the initial screen and state are consistent without playing audio.
 restartGame();
+
+// Requirement V: Use mouseover and mouseout listeners on the image to show a tooltip to display a hint.
+// 
+// Tooltip written by Kris Fulk.
+//
+// References:
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseover_event
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect
+// https://javascript.info/coordinates
+
+const scene = document.getElementById("scene");
+const tooltip = document.getElementById("tooltip");
+const tooltipText = document.getElementById("tooltip-text");
+const hotspots = document.querySelectorAll(".item");
+
+// Track whether the mouse is over a hotspot.
+let hoveringHotspot = false;
+
+function showTooltip(message) {
+    tooltipText.textContent = message;
+    tooltip.style.display = "flex";
+}
+
+function hideTooltip() {
+    tooltip.style.display = "none";
+}
+
+// Shows a hint over the dungeon background.
+function showBackgroundHint() {
+if (!gameStarted || gameEnded || hoveringHotspot) {
+    return;
+}
+    showTooltip("Explore the dungeon and click on objects to find clues.");
+}
+
+// A hotspot's own label, read from its aria-label.
+function showHotspotLabel(event) {
+    const hotspot = event.currentTarget;
+ 
+    if (gameEnded || hotspot.hidden) {
+        return;
+    }
+ 
+    if (!gameStarted && hotspot.id !== "scroll") {
+        return;
+    }
+ 
+    hoveringHotspot = true;
+    showTooltip(hotspot.getAttribute("aria-label"));
+}
+
+function leaveHotspot() {
+    hoveringHotspot = false;
+    hideTooltip();
+}
+
+// Listeners on the background image.
+storyImage.addEventListener("mouseover", showBackgroundHint);
+storyImage.addEventListener("mouseout", hideTooltip);
+
+// Hotspot labels for every clickable item, including the scroll.
+for (const hotspot of hotspots) {
+    hotspot.addEventListener("mouseover", showHotspotLabel);
+    hotspot.addEventListener("mouseout", leaveHotspot);
+
+    // Hide the tooltip when an item is clicked, since the scroll and the key disappear.
+    hotspot.addEventListener("click", leaveHotspot);
+}
+
+// Keep the tooltip next to the mouse pointer.
+function moveTooltip(event) {
+    const box = scene.getBoundingClientRect();
+    tooltip.style.left = `${event.clientX - box.left + 15}px`;
+    tooltip.style.top = `${event.clientY - box.top + 15}px`;
+}
+
+scene.addEventListener("mousemove", moveTooltip);

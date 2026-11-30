@@ -43,8 +43,13 @@ Endings - The game has three possible endings determined by the player's choices
 All - Contribute to the pseudo code and Mermaid diagram.
     - Participate in the overall game play development.
 
-Kris - Creates visual assets for the game. 
-     - Initializes the html file.
+Kris - Created visual assets for the game. 
+     - Built the HTML structure for the game: the scene, clickable items, story box, forms, and stats panel.
+     - Set up the IDs and classes used by the CSS and JavaScript
+     - Checked the HTML against the assignment requirements, the Mermaid flowchart, and the game play document.
+     - Created a spreadsheet that mapped out the scenes and items to visualize the game flow and item interactions.
+     - Created the tooltip javascript for the project requirement.
+     
 
 Christie - Develops JavaScript game mechanics and interactions.
          - Creates and integrates the Mermaid flowchart.
