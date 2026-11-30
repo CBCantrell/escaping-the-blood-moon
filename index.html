@@ -44,13 +44,18 @@ Team Project:
 
     <main>
         <!-- Javascript swaps scenes from dark bg to light bg to ending bg with door open -->
+        <!-- Dungeon-dark.jpg, dungeon-lit.jpg, Tooltip.png  and key.png are all original art by Kris Fulk -->
         <div id="scene">
             <img id="story-image" src="images/dungeon-dark.jpg" alt="A dark dungeon. Firelight falls on a scroll.">
 
-            <!-- The scroll is the only clickable item before user hits Start and will not change states -->
-            <button type="button" id="scroll" class="item">
-                <img id="scroll-img" src="images/items/scroll.png" alt="Scroll">
-            </button>
+            <!-- Tooltip: shown by JavaScript when the mouse is over #story-image -->
+            <div id="tooltip" role="tooltip">
+                <img src="images/Tooltip.png" alt="">
+                <span id="tooltip-text"></span>
+            </div>
+
+            <!-- Clickable area over the scroll drawn on the dungeon wall. -->
+            <button type="button" id="scroll" class="item" aria-label="Read the Keeper's scroll"></button>
 
             <!-- Opening scroll overlay: hidden until the player clicks the scroll. -->
             <div id="scroll-overlay" hidden>
@@ -83,7 +88,7 @@ Team Project:
                 <button type="button" id="rubble" class="item" aria-label="Pile of rubble"></button>
                 <button type="button" id="door" class="item" aria-label="Dungeon door"></button>
                 <!-- The key is hidden until the rubble is clicked. -->
-                <button type="button" id="key" class="item" hidden>
+                <button type="button" id="key" class="item" aria-label="Iron key" hidden>
                     <img id="key-img" src="images/items/key.png" alt="Iron key">
                 </button>
             </div>
@@ -117,7 +122,7 @@ Team Project:
         <!-- Status bar display for timer, crystal ball questions, journal, and inventory -->
         <aside id="stats" hidden>
             <p id="timer">Time left: <span id="time-left">5:00</span></p>
-            <p>Crystal ball questions: <span id="questions-used">0</span> of 3</p>
+            <p>Crystal ball hints: <span id="questions-used">0</span> of 3</p>
 
             <!-- Requirement O: Display exploration progress. -->
             <p>Secrets Revealed: <span id="discovery-score">0 of 4</span></p>
