@@ -1288,8 +1288,20 @@ for (const hotspot of hotspots) {
 // Keep the tooltip next to the mouse pointer.
 function moveTooltip(event) {
     const box = scene.getBoundingClientRect();
-    tooltip.style.left = `${event.clientX - box.left + 15}px`;
-    tooltip.style.top = `${event.clientY - box.top + 15}px`;
+    const offset = 15;
+
+    const mouseX = event.clientX - box.left;
+    const mouseY = event.clientY - box.top;
+
+    // Keep the tooltip within the dungeon boundaries.
+    const maxLeft = Math.max(0, scene.clientWidth - tooltip.offsetWidth);
+    const maxTop = Math.max(0, scene.clientHeight - tooltip.offsetHeight);
+
+    const left = Math.max(0, Math.min(mouseX + offset, maxLeft));
+    const top = Math.max(0, Math.min(mouseY + offset, maxTop));
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
 }
 
 scene.addEventListener("mousemove", moveTooltip);
