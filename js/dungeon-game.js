@@ -362,7 +362,7 @@ function triggerSpiderweb() {
     // Immediately update the timer and check for the wolf warning or curse.
     updateCountdown();
     if (!gameEnded) {
-        paragraph1.textContent = "The spiderweb costs you ten seconds!";
+        paragraph1.textContent = "The spiderweb sticks to you and costs you ten seconds!";
     }
 }
 
@@ -558,16 +558,16 @@ function searchRubble() {
     keyButton.hidden = false;
 }
 
- // Requirement E: Define and use JavaScript classes.
- // A DungeonItem represents an object the player can collect.
- //
- // References:
- // MDN Classes:
- // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
- // MDN createElement:
- // https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
- // MDN appendChild:
- // https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild
+// Requirement E: Define and use JavaScript classes.
+// A DungeonItem represents an object the player can collect.
+//
+// References:
+// MDN Classes:
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+// MDN createElement:
+// https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
+// MDN appendChild:
+// https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild
 
 class DungeonItem {
     constructor(name) {
@@ -1245,24 +1245,25 @@ function hideTooltip() {
 
 // Shows a hint over the dungeon background.
 function showBackgroundHint() {
-if (!gameStarted || gameEnded || hoveringHotspot) {
-    return;
-}
-    showTooltip("Explore the dungeon and click on objects to find clues.");
+    if (!gameStarted || gameEnded || hoveringHotspot) {
+        return;
+    }
+
+    showTooltip("Click on objects to find clues.");
 }
 
 // A hotspot's own label, read from its aria-label.
 function showHotspotLabel(event) {
     const hotspot = event.currentTarget;
- 
+
     if (gameEnded || hotspot.hidden) {
         return;
     }
- 
+
     if (!gameStarted && hotspot.id !== "scroll") {
         return;
     }
- 
+
     hoveringHotspot = true;
     showTooltip(hotspot.getAttribute("aria-label"));
 }
@@ -1286,6 +1287,9 @@ for (const hotspot of hotspots) {
 }
 
 // Keep the tooltip next to the mouse pointer.
+// Fix for issue submitted by classmate:
+// Near the right edge, flip hint to the left of the pointer
+// so it doesn't get pushed over the artwork.
 function moveTooltip(event) {
     const box = scene.getBoundingClientRect();
     const offset = 15;
@@ -1293,15 +1297,25 @@ function moveTooltip(event) {
     const mouseX = event.clientX - box.left;
     const mouseY = event.clientY - box.top;
 
+    // Considers if the tooltip would go off the right edge of the scene.
+    const flip = mouseX + offset + tooltip.offsetWidth > scene.clientWidth;
+
+    let left;
+
+    if (flip) {
+        // Left of the pointer
+        left = mouseX - offset - tooltip.offsetWidth;
+    } else {
+        // Right of the pointer
+        left = mouseX + offset;
+    }
+
     // Keep the tooltip within the dungeon boundaries.
     const maxLeft = Math.max(0, scene.clientWidth - tooltip.offsetWidth);
     const maxTop = Math.max(0, scene.clientHeight - tooltip.offsetHeight);
 
-    const left = Math.max(0, Math.min(mouseX + offset, maxLeft));
-    const top = Math.max(0, Math.min(mouseY + offset, maxTop));
-
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
+    tooltip.style.left = `${Math.max(0, Math.min(left, maxLeft))}px`;
+    tooltip.style.top = `${Math.max(0, Math.min(mouseY + offset, maxTop))}px`;
 }
 
 scene.addEventListener("mousemove", moveTooltip);
