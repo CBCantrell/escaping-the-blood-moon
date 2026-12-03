@@ -64,6 +64,9 @@ const escapeButton = document.getElementById("escape-button");
 const speakButton = document.getElementById("speak-button");
 const leaveButton = document.getElementById("leave-button");
 const exploreButton = document.getElementById("explore-button");
+
+// Requirement A: Reference the ROWAN challenge popup.
+const nameModal = document.getElementById("name-modal");
 const nameForm = document.getElementById("name-form");
 const nameInput = document.getElementById("name-input");
 
@@ -428,6 +431,7 @@ function endGame(ending) {
     speakButton.hidden = true;
     leaveButton.hidden = true;
     exploreButton.hidden = true;
+    nameModal.hidden = true;
     nameForm.hidden = true;
 
     // Hide the opening controls as well.
@@ -529,7 +533,7 @@ function endGame(ending) {
 // Requirement U: Track whether the player has collected the key.
 let hasKey = false;
 
-// Requirement Q: Play the key discovery sound balance discovery effects against background music.
+// Requirement Q: Play the key discovery sound at a balanced volume.
 const keyDiscoverySound = new Audio("audio/key-discovery.mp3");
 keyDiscoverySound.volume = 0.50;
 
@@ -810,7 +814,7 @@ function hideDoorChoices() {
     speakButton.hidden = true;
     leaveButton.hidden = true;
     exploreButton.hidden = true;
-    nameForm.hidden = true;
+    nameModal.hidden = true;
 }
 
 // Requirement Q: Track one-time sounds for objects without journal clues.
@@ -1030,7 +1034,7 @@ function examineDoor() {
     speakButton.hidden = true;
     leaveButton.hidden = true;
     exploreButton.hidden = true;
-    nameForm.hidden = true;
+    nameModal.hidden = true;
 
     // Requirement M: The player cannot escape without the key.
     if (!hasKey) {
@@ -1084,6 +1088,9 @@ function continueExploring() {
         return;
     }
 
+    // Requirement M: Close the ROWAN popup when exploring continues.
+    nameModal.hidden = true;
+
     escapeButton.hidden = true;
     speakButton.hidden = true;
     leaveButton.hidden = true;
@@ -1103,6 +1110,7 @@ function attemptNameChallenge() {
 
     escapeButton.hidden = true;
     speakButton.hidden = true;
+    nameModal.hidden = false;
     nameForm.hidden = false;
     leaveButton.hidden = false;
     exploreButton.hidden = false;
@@ -1110,6 +1118,11 @@ function attemptNameChallenge() {
     paragraph1.textContent = "Speak the forgotten name.";
     paragraph2.textContent = "The Moonstone bears the letters AWRNO.";
     paragraph3.textContent = "";
+
+    // Requirement M: Clear feedback when reopening the name challenge.
+    const nameFeedback = document.getElementById("name-feedback");
+    nameFeedback.textContent = "";
+    nameFeedback.hidden = true;
 
     nameInput.value = "";
     nameInput.focus();
@@ -1119,6 +1132,11 @@ function attemptNameChallenge() {
 escapeButton.addEventListener("click", escapeDungeon);
 leaveButton.addEventListener("click", escapeDungeon);
 exploreButton.addEventListener("click", continueExploring);
+
+// Requirement I: Allow the player to dismiss the ROWAN popup.
+document.getElementById("cancel-name-button")
+    .addEventListener("click", continueExploring);
+
 speakButton.addEventListener("click", attemptNameChallenge);
 
 // Requirements B, I, M, X, and Y:
@@ -1138,7 +1156,7 @@ function submitName(event) {
     event.preventDefault();
 
     // Require both items for the Truth Revealed ending.
-    if (!gameStarted || gameEnded || !hasKey || !hasMoonstone || nameForm.hidden) {
+    if (!gameStarted || gameEnded || !hasKey || !hasMoonstone || nameModal.hidden) {
         return;
     }
 
@@ -1150,11 +1168,16 @@ function submitName(event) {
         // Requirement M: Correct answer unlocks the best ending.
         endGame("truth");
     } else {
-        // Allow another attempt while the timer keeps running.
-        paragraph1.textContent = "The name echoes through the dungeon.";
-        paragraph2.textContent = "Nothing happens. Perhaps that is not the name.";
-        paragraph3.textContent = "";
+        // Requirement M: Show incorrect-answer feedback inside the popup.
+        const nameFeedback = document.getElementById("name-feedback");
 
+        nameFeedback.textContent =
+            "The name echoes through the dungeon. " +
+            "Nothing happens. Perhaps that is not the name.";
+
+        nameFeedback.hidden = false;
+
+        // Allow another attempt while the timer keeps running.
         nameInput.value = "";
         nameInput.focus();
     }
