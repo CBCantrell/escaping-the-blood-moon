@@ -78,7 +78,6 @@ const wallSound = document.getElementById("wall-sound");
 // Requirement Q: Audio for the introduction, gameplay, and endings.
 const introMusic = new Audio("audio/intro.mp3");
 const gameplayMusic = new Audio("audio/gameplay.mp3");
-const outroMusic = new Audio("audio/outro.mp3");
 
 // Requirement Q: Sound effect for escaping through the locked dungeon door.
 // Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement/Audio
@@ -114,8 +113,6 @@ gameplayMusic.loop = true;
 // Keep background music quieter than sound effects.
 introMusic.volume = 0.25;
 gameplayMusic.volume = 0.25;
-outroMusic.volume = 0.25;
-
 
 // Requirements B, J, L, and Q:
 // Open the scroll overlay, display the story and instructions,
@@ -135,8 +132,7 @@ function showOpeningScroll() {
     // Requirement H: Record that the Keeper's warning was opened.
     saveScrollCookie();
 
-    // Temporary text based on Maria's existing storyline.
-    // Maria will review the final narrative and instructions.
+    // Requirement J: Display Maria's final opening narrative.
     scrollStory.textContent =
         "The Moonstone lies hidden beneath this very castle. " +
         "The Keeper has searched for it for centuries. " +
@@ -496,27 +492,27 @@ function endGame(ending) {
     }
 
 
-    // Requirements Q and S: Delay the ending music after a successful escape
-    // so the dungeon door sound can play first.
-    // The curse ending plays its music immediately.
-    //
-    // References:
-    // https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
-    // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
+    // Requirement Q and S: Match ending music to the story outcome.
+    // Successful escapes return to the introductory atmosphere.
+    // The curse ending returns to the dungeon music.
+
+    // Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
 
     if (ending === "truth" || ending === "mystery") {
+        // Allow the dungeon door sound to play before the music.
         outroDelayTimeout = setTimeout(() => {
             outroDelayTimeout = null;
 
-            outroMusic.currentTime = 0;
-            outroMusic.play().catch((error) => {
-                console.warn("Outro music could not play:", error);
+            introMusic.currentTime = 0;
+            introMusic.play().catch((error) => {
+                console.warn("Ending intro music could not play:", error);
             });
         }, 2500);
     } else {
-        outroMusic.currentTime = 0;
-        outroMusic.play().catch((error) => {
-            console.warn("Outro music could not play:", error);
+        // The player becomes the Keeper; the dungeon atmosphere continues.
+        gameplayMusic.currentTime = 0;
+        gameplayMusic.play().catch((error) => {
+            console.warn("Curse ending music could not play:", error);
         });
     }
 }
@@ -535,7 +531,7 @@ let hasKey = false;
 
 // Requirement Q: Play the key discovery sound balance discovery effects against background music.
 const keyDiscoverySound = new Audio("audio/key-discovery.mp3");
-keyDiscoverySound.volume = 0.35;
+keyDiscoverySound.volume = 0.50;
 
 // Reveal the key when the player searches the rubble.
 function searchRubble() {
@@ -548,11 +544,14 @@ function searchRubble() {
         return;
     }
 
-    // Requirement Q: Play an interaction sound when searching the rubble.
-    interactionSound.currentTime = 0;
-    interactionSound.play().catch((error) => {
-        console.warn("Rubble interaction sound could not play:", error);
-    });
+    // Requirement Q: Play the rubble sound only on the first search.
+    if (!playedObjectSounds.has(rubbleSound)) {
+        rubbleSound.currentTime = 0;
+        rubbleSound.play().catch((error) => {
+            console.warn("Rubble sound could not play:", error);
+        });
+        playedObjectSounds.add(rubbleSound);
+    }
 
     paragraph1.textContent = "You discover a key beneath the rubble.";
     keyButton.hidden = false;
@@ -598,8 +597,8 @@ class StoryClue {
         this.journalText = journalText;
     }
 
-    examine() {
-        examineObject(this.description, this.clueId, this.journalText);
+    examine(sound = null) {
+        examineObject(this.description, this.clueId, this.journalText, sound);
     }
 }
 
@@ -708,7 +707,7 @@ let hasMoonstone = false;
 
 // Requirement Q: Moonstone discovery sound and balance discovery effects against background music.
 const moonstoneDiscoverySound = new Audio("audio/moonstone-discovery.mp3");
-moonstoneDiscoverySound.volume = 0.35;
+moonstoneDiscoverySound.volume = 0.50;
 
 // Requirements B, D, and N: Collect the Moonstone once.
 function collectMoonstone() {
@@ -785,20 +784,26 @@ function recordDiscovery(discoveryId) {
 // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
 const discoveredClues = new Set();
 
-// Requirements B, I, J, P, Q, and U:
-// Show object details, play interaction feedback, and record only new clues.
-// References:
-// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing
-// https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
-const interactionSound = new Audio("audio/item-interaction.mp3");
-
 // Requirement Q: Sound feedback for the spiderweb time penalty.
-const spiderwebSound = new Audio("audio/interact.mp3");
+const spiderwebSound = new Audio("audio/spiderweb.mp3");
 spiderwebSound.volume = 0.30;
 
-// Requirement Q: Control the volume of ordinary object interactions.
-// Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volume
-interactionSound.volume = 0.30;
+// Requirement Q: Individual sound effects for dungeon objects.
+const skeletonSound = new Audio("audio/skeleton.mp3");
+const shacklesSound = new Audio("audio/shackles.mp3");
+const ratSound = new Audio("audio/rat.mp3");
+const rubbleSound = new Audio("audio/rubble.mp3");
+const lettersSound = new Audio("audio/letters.mp3");
+const bookSound = new Audio("audio/book.mp3");
+
+// Initial sound levels; adjust after gameplay testing.
+skeletonSound.volume = 0.30;
+shacklesSound.volume = 0.30;
+ratSound.volume = 0.30;
+rubbleSound.volume = 0.50;
+lettersSound.volume = 0.85;
+bookSound.volume = 0.85;
+
 
 function hideDoorChoices() {
     escapeButton.hidden = true;
@@ -808,7 +813,14 @@ function hideDoorChoices() {
     nameForm.hidden = true;
 }
 
-function examineObject(description, clueId = null, journalText = null) {
+// Requirement Q: Track one-time sounds for objects without journal clues.
+const playedObjectSounds = new Set();
+
+// Requirements B, I, O, P, and Q:
+// Display object descriptions, play an optional object-specific sound,
+// and record meaningful clues in the journal only once.
+// The sound parameter allows each object to use its own audio effect.
+function examineObject(description, clueId = null, journalText = null, sound = null) {
     if (!gameStarted || gameEnded) {
         return;
     }
@@ -818,11 +830,23 @@ function examineObject(description, clueId = null, journalText = null) {
     paragraph2.textContent = "";
     paragraph3.textContent = "";
 
-    // Requirement Q: Give feedback even when the object is not a clue.
-    interactionSound.currentTime = 0;
-    interactionSound.play().catch((error) => {
-        console.warn("Interaction sound could not play:", error);
-    });
+    // Requirement Q: Play each object's sound only once per game.
+    if (sound !== null) {
+        const firstInteraction = clueId !== null
+            ? !discoveredClues.has(clueId)
+            : !playedObjectSounds.has(sound);
+
+        if (firstInteraction) {
+            sound.currentTime = 0;
+            sound.play().catch((error) => {
+                console.warn("Object interaction sound could not play:", error);
+            });
+
+            if (clueId === null) {
+                playedObjectSounds.add(sound);
+            }
+        }
+    }
 
     if (clueId !== null && !discoveredClues.has(clueId)) {
         addJournalEntry(journalText ?? description);
@@ -841,7 +865,7 @@ function examineObject(description, clueId = null, journalText = null) {
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
 
 function examineBooks() {
-    rowanBook.examine();
+    rowanBook.examine(bookSound);
 }
 
 
@@ -857,26 +881,35 @@ booksButton.addEventListener("click", examineBooks);
 // https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
 
 lettersButton.addEventListener("click", () => {
-    castleLetters.examine();
+    castleLetters.examine(lettersSound);
 });
 
 shacklesButton.addEventListener("click", () => {
     examineObject(
         "The shackles are worn and twisted, bearing deep scratches along their surface. " +
-        "Whatever was once restrained here possessed a strength far greater than that of an ordinary man."
+        "Whatever was once restrained here possessed a strength far greater than that of an ordinary man.",
+        null,
+        null,
+        shacklesSound
     );
 });
 
 skeletonButton.addEventListener("click", () => {
     examineObject(
         "The remains of an unfortunate soul lie against the dungeon wall. " +
-        "It appears you are not the first traveler to find yourself trapped within these walls."
+        "It appears you are not the first traveler to find yourself trapped within these walls.",
+        null,
+        null,
+        skeletonSound
     );
 });
 
 ratButton.addEventListener("click", () => {
     examineObject(
-        "A rat scurries away as you approach."
+        "A rat scurries away as you approach.", 
+        null,
+        null,
+        ratSound    
     );
 });
 
@@ -901,6 +934,48 @@ let hintsUsed = 0;
 
 // Requirement Q: Magical crystal ball sound.
 const crystalBallSound = new Audio("audio/crystal-ball.mp3");
+
+// Audio control: Manage all music and sound effects together.
+// Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted
+
+let soundMuted = false;
+
+const allAudio = [
+    wallSound,
+    introMusic,
+    gameplayMusic,
+    doorEscapeSound,
+    wolfWarning,
+    keyDiscoverySound,
+    moonstoneDiscoverySound,
+    spiderwebSound,
+    crystalBallSound,
+    skeletonSound,
+    shacklesSound,
+    ratSound,
+    rubbleSound,
+    lettersSound,
+    bookSound
+];
+
+// Requirement I and Q: Toggle game audio using one control.
+// Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted
+// Reference: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaPressed
+
+const audioToggleButton = document.getElementById("audio-toggle");
+
+function toggleSound() {
+    soundMuted = !soundMuted;
+
+    for (const audio of allAudio) {
+        audio.muted = soundMuted;
+    }
+
+    audioToggleButton.textContent = soundMuted ? "Sound Off" : "Sound On";
+    audioToggleButton.setAttribute("aria-pressed", String(soundMuted));
+}
+
+audioToggleButton.addEventListener("click", toggleSound);
 
 function consultCrystalBall() {
     if (!gameStarted || gameEnded) {
@@ -1100,11 +1175,6 @@ function restartGame() {
     clearTimeout(outroDelayTimeout);
     outroDelayTimeout = null;
 
-    // Pause and rewind all audio so nothing carries into a new game.
-    const allAudio = [wallSound, introMusic, gameplayMusic, outroMusic,
-        doorEscapeSound, wolfWarning, keyDiscoverySound,
-        moonstoneDiscoverySound, spiderwebSound, interactionSound, crystalBallSound];
-
     for (const audio of allAudio) {
         audio.pause();
         audio.currentTime = 0;
@@ -1122,6 +1192,7 @@ function restartGame() {
     hintsUsed = 0;
     discoveryCount = 0;
     discoveredClues.clear();
+    playedObjectSounds.clear();
     revealedSecrets.clear();
 
     // Clear only the inventory entries JavaScript created.
