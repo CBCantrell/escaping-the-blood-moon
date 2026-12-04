@@ -1279,6 +1279,12 @@ function simulateSaveLoad() {
         // Simulate loading the game by converting JSON back to an object.
         const loadedGame = JSON.parse(savedGame);
 
+        // Requirement G: The catch block was tested by temporarily
+        // throwing the error below. The game displayed the failure
+        // message and continued running without interruption.
+        // Test disabled after successful verification.
+        // throw new Error("Testing save/load error handling.");
+
         // Requirement G: Validate the restored data.
         if (
             typeof loadedGame.hasKey !== "boolean" ||
@@ -1301,6 +1307,21 @@ function simulateSaveLoad() {
         return null;
     }
 }
+
+// Requirements F and G: Run the JSON save/load demonstration
+// when the player clicks the test button.
+document.getElementById("test-save-load").addEventListener("click", () => {
+    const resultDisplay = document.getElementById("save-load-result");
+    const loadedGame = simulateSaveLoad();
+
+    if (loadedGame !== null) {
+        resultDisplay.textContent =
+            "Save/Load simulation successful! Game state converted to JSON and validated.";
+    } else {
+        resultDisplay.textContent =
+            "Save/Load simulation failed. Error handled without interrupting gameplay.";
+    }
+});
 
 // Requirement I: Make the ending's Play Again button functional.
 restartButton.addEventListener("click", restartGame);
