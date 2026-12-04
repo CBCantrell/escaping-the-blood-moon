@@ -39,7 +39,15 @@ Team Project:
     <audio id="wall-sound" src="audio/wall-closing.wav" preload="auto"></audio>
 
     <header>
-        <h1>Escaping The Blood Moon</h1>
+        <h1>Escaping the Blood Moon<br>
+            The Keeper's Curse
+        </h1>
+        
+        <!-- Audio toggle: Christie Cantrell, peer feedback Issue #16 -->
+        <button type="button" id="audio-toggle" aria-pressed="false">
+            Sound On
+        </button>
+
         <!-- Shown only when JavaScript is turned off or not supported -->
         <noscript>
             <p>This game uses JavaScript. Please turn on JavaScript or use a browser that supports it to play.</p>
@@ -47,7 +55,8 @@ Team Project:
     </header>
 
     <main>
-        <!-- Javascript swaps scenes from dark bg to light bg to ending bg with door open -->
+        <!-- JavaScript changes the dungeon image when gameplay begins.
+             Ending outcomes are displayed in the story box. -->
         <div id="scene">
             <img id="story-image" src="images/dungeon-dark.jpg" alt="A dark dungeon. Firelight falls on a scroll.">
 
@@ -102,12 +111,18 @@ Team Project:
             <p id="paragraph2"></p>
             <p id="paragraph3"></p>
 
-            <!-- Guess the name ROWAN challenge -->
-            <form id="name-form" hidden>
+        <!-- Requirement M: ROWAN name challenge popup -->
+        <div id="name-modal" hidden>
+            <form id="name-form">
                 <label for="name-input">Whose name do you speak?</label>
                 <input type="text" id="name-input" name="name" autocomplete="off" required>
                 <button type="submit" id="submitGuessButton">Speak</button>
+
+                <!-- Requirement M: Display feedback for an incorrect name. -->
+                <p id="name-feedback" aria-live="polite" hidden></p>
             </form>
+            <button type="button" id="cancel-name-button">Keep Exploring</button>
+        </div>
 
             <!-- Story buttons -->
             <div id="choices">

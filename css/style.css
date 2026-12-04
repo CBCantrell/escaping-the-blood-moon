@@ -47,16 +47,44 @@ header {
     border-bottom: 1px solid #c9a45c;
     color: #e8dcc1;
     font-size: 14px;
+    position: relative;
 }
 
 h1 {
     margin: 0 0 10px;
     color: #c9a45c;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
     letter-spacing: 4px;
     text-transform: uppercase;
     text-shadow: 0 0 15px #781d2c,
                  2px 3px 4px #090d18;
+}
+
+/* Requirement Q: Audio toggle styling */
+/* Match the existing dungeon buttons. */
+#audio-toggle {
+    padding: 8px 20px;
+    background-color: #263047;
+    color: #c9a45c;
+    border: 1px solid #c9a45c;
+    border-radius: 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: absolute;
+    top: 12px;
+    right: 20px;
+}
+
+#audio-toggle:hover {
+    background-color: #b83a46;
+}
+
+#audio-toggle:focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 3px;
 }
 
 h2,
@@ -72,7 +100,7 @@ main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    max-width: 1050px;
+    max-width: 950px;
     margin: 0 auto;
     padding: 25px 20px;
 }
@@ -419,8 +447,8 @@ main:not(:has(#stats:not([hidden]))) #story-box:has(#paragraph1:empty) {
 #story-box p {
     margin: 0 0 15px;
     color: #e8dcc1;
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 #paragraph1 {
@@ -481,6 +509,46 @@ main:not(:has(#stats:not([hidden]))) #story-box:has(#paragraph1:empty) {
 }
 
 /* Name Challenge Form */
+/* Requirement M: Display the ROWAN challenge as a modal overlay. */
+#name-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: rgba(9, 13, 24, 0.85);
+}
+
+/* Keep the challenge form centered and comfortably sized. */
+#name-modal #name-form {
+    width: 100%;
+    max-width: 450px;
+    margin: 0;
+}
+/* Requirement M: Style the ROWAN popup's cancel button. */
+#cancel-name-button {
+    background-color: #781d2c;
+    color: #e8dcc1;
+    border: 1px solid #c9a45c;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#cancel-name-button:hover {
+    background-color: #b83a46;
+}
+
+#cancel-name-button:focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 3px;
+}
 
 #name-form {
     display: flex;
@@ -654,7 +722,6 @@ footer {
 
 /* Display the status panel beside the dungeon
    once JavaScript reveals the player's stats. */
-
 @media (min-width: 1000px) {
 
     main:has(#stats:not([hidden])) {
