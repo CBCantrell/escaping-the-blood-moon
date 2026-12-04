@@ -60,6 +60,13 @@ h1 {
                  2px 3px 4px #090d18;
 }
 
+/* Display the game subtitle beneath the main title at a smaller size. */
+.game-subtitle {
+    display: block;
+    font-size: 0.65em;
+    margin-top: 0.15em;
+}
+
 /* Requirement Q: Audio toggle styling */
 /* Match the existing dungeon buttons. */
 #audio-toggle {
