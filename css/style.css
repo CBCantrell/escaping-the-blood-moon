@@ -60,6 +60,13 @@ h1 {
                  2px 3px 4px #090d18;
 }
 
+/* Display the game subtitle beneath the main title at a smaller size. */
+.game-subtitle {
+    display: block;
+    font-size: 0.65em;
+    margin-top: 0.15em;
+}
+
 /* Requirement Q: Audio toggle styling */
 /* Match the existing dungeon buttons. */
 #audio-toggle {
@@ -699,6 +706,36 @@ main:not(:has(#stats:not([hidden]))) #story-box:has(#paragraph1:empty) {
     color: #e8dcc1;
     border: 1px solid #c9a45c;
     border-radius: 3px;
+}
+
+/* Requirements F and G: Style the JSON/error-handling demonstration. */
+#test-save-load {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px 12px;
+    background-color: #090d18;
+    color: #c9a45c;
+    border: 1px solid #c9a45c;
+    border-radius: 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#test-save-load:hover {
+    background-color: #263047;
+}
+
+#test-save-load:focus-visible {
+    outline: 2px solid #c9a45c;
+    outline-offset: 3px;
+}
+
+#save-load-result {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 #inventory li::before {

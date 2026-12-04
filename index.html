@@ -39,8 +39,9 @@ Team Project:
     <audio id="wall-sound" src="audio/wall-closing.wav" preload="auto"></audio>
 
     <header>
-        <h1>Escaping the Blood Moon<br>
-            The Keeper's Curse
+        <h1>
+            Escaping the Blood Moon:
+            <span class="game-subtitle">The Keeper's Curse</span>
         </h1>
         
         <!-- Audio toggle: Christie Cantrell, peer feedback Issue #16 -->
@@ -153,6 +154,9 @@ Team Project:
                 <li id="has-key" hidden>Iron key</li>
                 <li id="has-moonstone" hidden>Moonstone</li>
             </ul>
+            <!-- Requirements F and G: Demonstrate JSON integration and error handling. -->
+            <button type="button" id="test-save-load">Test Save/Load</button>
+            <p id="save-load-result" role="status" aria-live="polite"></p>
         </aside>
     </main>
 

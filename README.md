@@ -145,7 +145,7 @@ flowchart TD
 
     Z -->|Continue exploring| I
     Z -->|Escape now| AJ
-    Z -->|Speak a name (Moonstone required)| AD --> AE --> AF
+    Z -->|Speak a name if Moonstone collected| AD --> AE --> AF
 
     AF -->|Yes| AI
     AF -->|No| AG --> AH
@@ -159,3 +159,70 @@ flowchart TD
     AD -.->|Timer expires| AK
     AH -.->|Timer expires| AK
 ```
+## Audio Sources and Licensing
+
+The audio recordings selected for this project were obtained from
+[Pixabay](https://pixabay.com/sound-effects/).
+
+These recordings are used under the
+[Pixabay Content License](https://pixabay.com/service/license-summary/),
+which permits use without requiring attribution, subject to the
+license's terms and restrictions.
+
+Although attribution is not required by Pixabay, the source and
+license are documented here to satisfy the project's external-content
+citation requirements.
+
+### Original Artwork Credits
+
+The following visual assets are original artwork created by
+Kris Fulk for *Escaping the Blood Moon: The Keeper's Curse*:
+
+- `images/dungeon-dark.jpg` — Dark dungeon background
+- `images/dungeon-lit.jpg` — Illuminated dungeon background
+- `images/items/key.png` — Iron key artwork
+- `images/Tooltip-cursor.png` — Custom cursor used in CSS
+
+These assets were created specifically for this project
+and are not externally sourced.
+
+### Individual Audio Credits
+
+| Game Audio File | Original Recording | Creator | Source |
+|---|---|---|---|
+| `intro.mp3` | Cinematic Fantasy Video Intro (10 Seconds) | E-orchestral | [Pixabay](https://pixabay.com/sound-effects/musical-cinematic-fantasy-video-intro-10-seconds-633249/) |
+| `gameplay.mp3` | Horror Ambience | ARPMedia | [Pixabay](https://pixabay.com/music/horror-scene-horror-ambience-569511/) |
+| `wall-closing.wav` | Tomb Door Open, Stone Scrape | Kinoton (Freesound), via Pixabay | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-tomb-door-open-stone-scrape-102748/) |
+| `door-escape.mp3` | Heavy Door Unlocking | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-heavy-door-unlocking-515258/) |
+| `wolf-warning.mp3` | Spooky Wolf Howl | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/horror-spooky-wolf-howl-410547/) |
+| `key-discovery.mp3` | Dark Mystery Intro | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/horror-dark-mystery-intro-398656/) |
+| `moonstone-discovery.mp3` | Banners On The High Citadel (15 sec stinger) | kaazoom | [Pixabay](https://pixabay.com/sound-effects/musical-banners-on-the-high-citadel-15-sec-stinger-572751/) |
+| `crystal-ball.mp3` | Magic Wand | olver (Freesound), via Pixabay | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-magic-wand-6214/) |
+| `book.mp3` | Flipping Through Books, Pages, Book, Sound Sheets | SSPsurvival | [Pixabay](https://pixabay.com/sound-effects/household-flipping-through-books-pages-book-sound-sheets-%D0%BF%D0%B5%D1%80%D0%B5%D0%BB%D0%B8%D1%81%D1%82%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B-%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0-%D0%B7%D0%B2%D1%83%D0%BA-%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2-10763/) |
+| `letters.mp3` | Paper Rustling | acarney2019 (Freesound), via Pixabay | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-paper-rustling-97867/) |
+| `rat.mp3` | Spooky Movement Violin 4 | floraphonic | [Pixabay](https://pixabay.com/sound-effects/musical-spooky-movement-violin-4-186908/) |
+| `rubble.mp3` | Earthquake Rumble & Cracking | Pixabay | [Pixabay](https://pixabay.com/sound-effects/nature-earthquake-rumble-amp-cracking-379298/) |
+| `shackles.mp3` | Heavy Chains Dragging | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-heavy-chains-dragging-515264/) |
+| `skeleton.mp3` | Scary Laugh | SergeQuadrado | [Pixabay](https://pixabay.com/sound-effects/horror-scary-laugh-123862/) |
+| `spiderweb.mp3` | I SEE YOU - Creepy Ghost Whisper | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/horror-i-see-you-creepy-ghost-whisper-401711/) |
+
+## JSON Integration and Error Handling
+
+Requirements F and G are demonstrated through the
+`simulateSaveLoad()` function in `js/dungeon-game.js`.
+
+The function uses `JSON.stringify()` to serialize a snapshot
+of the current game state and `JSON.parse()` to reconstruct it.
+The reconstructed data is then validated.
+
+A `try...catch` block handles errors without interrupting gameplay.
+Both successful execution and a deliberately triggered error were
+tested. The intentional test error is disabled in the final code.
+
+During gameplay, the **Test Save/Load** button beneath Inventory
+runs the simulation and displays a success or failure message.
+The serialized data and results are also logged in the browser's
+developer console.
+
+This demonstrates JSON integration and error handling; it is not
+a persistent save-game system.
