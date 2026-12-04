@@ -173,8 +173,18 @@ Although attribution is not required by Pixabay, the source and
 license are documented here to satisfy the project's external-content
 citation requirements.
 
-Original dungeon artwork, including the dungeon backgrounds, key,
-and custom cursor, was created by Kris Fulk.
+### Original Artwork Credits
+
+The following visual assets are original artwork created by
+Kris Fulk for *Escaping the Blood Moon: The Keeper's Curse*:
+
+- `images/dungeon-dark.jpg` — Dark dungeon background
+- `images/dungeon-lit.jpg` — Illuminated dungeon background
+- `images/items/key.png` — Iron key artwork
+- `images/Tooltip-cursor.png` — Custom cursor used in CSS
+
+These assets were created specifically for this project
+and are not externally sourced.
 
 ### Individual Audio Credits
 
